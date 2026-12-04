@@ -20,6 +20,14 @@ def normalize_database_url(url: str) -> str:
     for prefix in ("DATABASE_URL_UNPOOLED=", "DATABASE_URL="):
         if normalized.startswith(prefix):
             normalized = normalized[len(prefix) :].strip().strip('"').strip("'")
+    if normalized.startswith("psql "):
+        normalized = normalized[len("psql ") :].strip().strip('"').strip("'")
+    if not normalized:
+        raise ValueError("DATABASE_URL is empty. Set DATABASE_URL in your environment.")
+    if "://" not in normalized:
+        raise ValueError(
+            f"DATABASE_URL is missing '://' (length={len(normalized)}, starts_with={normalized[:12]!r})."
+        )
     if normalized.startswith("postgres://"):
         normalized = "postgresql+asyncpg://" + normalized[len("postgres://") :]
     elif normalized.startswith("postgresql://"):

@@ -102,8 +102,8 @@ export function SleepCard({
         <div className="mb-4 rounded-lg bg-[var(--accent-forest-soft)]/70 px-3.5 py-2.5 text-sm">
           <div className="flex items-center justify-between">
             <span className="font-medium text-[var(--accent-forest)]">
-              Today: Wake {effectiveSleep.wake_time?.slice(0, 5) ?? "—"} · Bed{" "}
-              {effectiveSleep.bed_time?.slice(0, 5) ?? "—"}
+              Today: Wake {effectiveSleep.wake_time?.slice(0, 5) ?? "--:--"} · Bed{" "}
+              {effectiveSleep.bed_time?.slice(0, 5) ?? "--:--"}
             </span>
             <span className="text-xs uppercase tracking-wide text-[var(--accent-forest)]/80">
               {effectiveSleep.source}

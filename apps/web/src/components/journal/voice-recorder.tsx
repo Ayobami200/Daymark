@@ -207,7 +207,7 @@ export function VoiceRecorder({ onRecordingUploaded, uploadAudio }: VoiceRecorde
           <span>Voice Note</span>
         </CardTitle>
         <CardDescription>
-          Speak freely—DAYMARK records your audio and captures live browser dictation when supported.
+          Speak freely. DAYMARK records your audio and captures live browser dictation when supported.
         </CardDescription>
       </CardHeader>
 

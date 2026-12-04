@@ -2,7 +2,8 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Mic } from "lucide-react";
+import { PageBanner } from "@/components/layout/page-banner";
 import { JournalComposer } from "@/components/journal/journal-composer";
 import { JournalEntryCard } from "@/components/journal/journal-entry-card";
 import { VoiceRecorder } from "@/components/journal/voice-recorder";
@@ -123,21 +124,20 @@ export default function JournalPage() {
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight">My Journal</h1>
-          <p className="text-sm text-[var(--text-secondary)]">
-            Voice-first, low-friction documentation of your thoughts and experiences.
-          </p>
-        </div>
-        <Link
-          href="/archive"
-          className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-forest)] hover:underline"
-        >
-          <span>Explore full archive</span>
-          <ArrowRight className="h-3 w-3" />
-        </Link>
-      </header>
+      <PageBanner
+        icon={Mic}
+        title="My Journal"
+        subtitle="Voice-first, low-friction documentation of your thoughts and experiences."
+        action={
+          <Link
+            href="/archive"
+            className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-forest)] hover:underline"
+          >
+            <span>Explore full archive</span>
+            <ArrowRight className="h-3 w-3" />
+          </Link>
+        }
+      />
 
       {error && (
         <div

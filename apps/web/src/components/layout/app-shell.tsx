@@ -9,6 +9,7 @@ import {
   Compass,
   LogOut,
   Mic,
+  Moon,
   MoreHorizontal,
   Settings,
   Sun,
@@ -16,6 +17,7 @@ import {
   Clock,
 } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
+import { useTheme } from "@/lib/theme-context";
 import { cn } from "@/lib/utils";
 
 interface NavItem {
@@ -38,6 +40,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const { user, isLoading, logout } = useAuth();
+  const { theme, toggleDark } = useTheme();
   const [moreOpen, setMoreOpen] = React.useState(false);
 
   React.useEffect(() => {
@@ -100,6 +103,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </nav>
 
         <div className="border-t border-[var(--border-soft)] p-3 space-y-1">
+          <button
+            type="button"
+            onClick={toggleDark}
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] cursor-pointer"
+          >
+            {theme === "dark" ? (
+              <Sun className="h-4 w-4 shrink-0" />
+            ) : (
+              <Moon className="h-4 w-4 shrink-0" />
+            )}
+            <span>{theme === "dark" ? "Light mode" : "Dark mode"}</span>
+          </button>
           <Link
             href="/settings"
             className={cn(
@@ -133,13 +148,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
             <span className="text-sm font-semibold tracking-tight">DAYMARK</span>
           </div>
-          <Link
-            href="/settings"
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]"
-            aria-label="Settings"
-          >
-            <Settings className="h-4 w-4" />
-          </Link>
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={toggleDark}
+              aria-label="Toggle dark mode"
+              className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] cursor-pointer"
+            >
+              {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
+            <Link
+              href="/settings"
+              className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]"
+              aria-label="Settings"
+            >
+              <Settings className="h-4 w-4" />
+            </Link>
+          </div>
         </header>
 
         <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-6 pb-24 md:px-8 md:py-8 md:pb-10">

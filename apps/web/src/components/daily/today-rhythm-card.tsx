@@ -45,8 +45,8 @@ export function TodayRhythmCard({
           <Moon className="h-3.5 w-3.5 text-[var(--accent-forest)]" />
           {effectiveSleep && effectiveSleep.source !== "unset" ? (
             <span>
-              Wake <strong>{effectiveSleep.wake_time?.slice(0, 5) ?? "—"}</strong> · Bed{" "}
-              <strong>{effectiveSleep.bed_time?.slice(0, 5) ?? "—"}</strong>
+              Wake <strong>{effectiveSleep.wake_time?.slice(0, 5) ?? "--:--"}</strong> · Bed{" "}
+              <strong>{effectiveSleep.bed_time?.slice(0, 5) ?? "--:--"}</strong>
             </span>
           ) : (
             <span className="text-[var(--text-secondary)]">

@@ -87,7 +87,7 @@ export function RoutinesCard({
       <CardHeader>
         <CardTitle>Daily Routines &amp; Rest</CardTitle>
         <CardDescription>
-          Consistency over perfection. Missed days never reset your progress—just resume when ready.
+          Consistency over perfection. Missed days never reset your progress; just resume when ready.
         </CardDescription>
       </CardHeader>
 

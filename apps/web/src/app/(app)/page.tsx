@@ -1,11 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { Leaf } from "lucide-react";
+import { Leaf, Sun } from "lucide-react";
 import { QuickCaptureCard } from "@/components/daily/quick-capture-card";
 import { TaskListCard } from "@/components/daily/task-list-card";
 import { TodayRhythmCard } from "@/components/daily/today-rhythm-card";
 import { TopPrioritiesCard } from "@/components/daily/top-priorities-card";
+import { PageBanner } from "@/components/layout/page-banner";
 import { ApiError } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
 import {
@@ -204,36 +205,28 @@ export default function MyDayPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header & Light Day Toggle */}
-      <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div className="space-y-1">
-          <p className="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">
-            {formattedDate}
-          </p>
-          <h1 className="text-2xl font-semibold tracking-tight">
-            {getGreeting()}, {user?.display_name}
-          </h1>
-          <p className="text-sm text-[var(--text-secondary)]">
-            {prioritiesDone}/{plan.top_priorities.length} priorities · {tasksDone}/{tasks.length}{" "}
-            tasks completed
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => void handleToggleLightDay()}
-          disabled={savingPlan || loading}
-          className={cn(
-            "inline-flex items-center gap-2 self-start rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
-            plan.is_light_day
-              ? "border-[var(--accent-forest)] bg-[var(--accent-forest-soft)] text-[var(--accent-forest)]"
-              : "border-[var(--border-soft)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]"
-          )}
-        >
-          <Leaf className="h-3.5 w-3.5" />
-          <span>{plan.is_light_day ? "Light Day Active" : "Switch to Light Day"}</span>
-        </button>
-      </header>
+      <PageBanner
+        icon={Sun}
+        eyebrow={formattedDate}
+        title={`${getGreeting()}, ${user?.display_name ?? ""}`}
+        subtitle={`${prioritiesDone}/${plan.top_priorities.length} priorities · ${tasksDone}/${tasks.length} tasks completed`}
+        action={
+          <button
+            type="button"
+            onClick={() => void handleToggleLightDay()}
+            disabled={savingPlan || loading}
+            className={cn(
+              "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+              plan.is_light_day
+                ? "border-[var(--accent-forest)] bg-[var(--accent-forest-soft)] text-[var(--accent-forest)]"
+                : "border-[var(--border-soft)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]"
+            )}
+          >
+            <Leaf className="h-3.5 w-3.5" />
+            <span>{plan.is_light_day ? "Light Day Active" : "Switch to Light Day"}</span>
+          </button>
+        }
+      />
 
       {error && (
         <div

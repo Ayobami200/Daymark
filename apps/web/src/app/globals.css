@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
-:root {
-  /* DAYMARK Warm Ivory & Deep Forest Green Palette */
+:root,
+[data-theme="ivory"] {
   --bg-canvas: #faf8f4;
   --bg-surface: #ffffff;
   --bg-subtle: #f2efe8;
@@ -20,6 +20,84 @@
   --status-danger-soft: #fbeae8;
 }
 
+[data-theme="dark"] {
+  --bg-canvas: #101512;
+  --bg-surface: #171f1a;
+  --bg-subtle: #202a24;
+  --text-primary: #eceae4;
+  --text-secondary: #a8b3ab;
+  --text-muted: #76827a;
+
+  --accent-forest: #3b8764;
+  --accent-forest-hover: #499c75;
+  --accent-forest-soft: #1d3529;
+
+  --border-soft: #27332c;
+  --border-strong: #39483f;
+
+  --status-danger: #e06c62;
+  --status-danger-soft: #3a1f1d;
+}
+
+[data-theme="sand"] {
+  --bg-canvas: #f5efe6;
+  --bg-surface: #fdfaf5;
+  --bg-subtle: #eae1d3;
+  --text-primary: #26211b;
+  --text-secondary: #635a4e;
+  --text-muted: #8f8475;
+
+  --accent-forest: #265641;
+  --accent-forest-hover: #1c4231;
+  --accent-forest-soft: #e3ede6;
+
+  --border-soft: #dfd5c5;
+  --border-strong: #c9bca7;
+
+  --status-danger: #b43c32;
+  --status-danger-soft: #fbeae8;
+}
+
+[data-theme="slate"] {
+  --bg-canvas: #f3f6f8;
+  --bg-surface: #ffffff;
+  --bg-subtle: #e7edf1;
+  --text-primary: #1a2228;
+  --text-secondary: #54616b;
+  --text-muted: #808d96;
+
+  --accent-forest: #1f4d3a;
+  --accent-forest-hover: #173b2c;
+  --accent-forest-soft: #e4efe9;
+
+  --border-soft: #dde4e9;
+  --border-strong: #c3cdd4;
+
+  --status-danger: #b43c32;
+  --status-danger-soft: #fbeae8;
+}
+
+@keyframes daymarkFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: daymarkFadeUp 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in {
+    animation: none;
+  }
+}
+
 @layer base {
   html,
   body {
@@ -27,5 +105,6 @@
     color: var(--text-primary);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
+    transition: background-color 200ms ease, color 200ms ease;
   }
 }

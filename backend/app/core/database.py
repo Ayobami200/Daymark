@@ -13,8 +13,25 @@ from app.core.config import get_settings
 
 settings = get_settings()
 
+
+def _normalize_database_url(url: str) -> str:
+    """Ensure Neon/standard postgres:// URLs work cleanly with asyncpg."""
+    normalized = url.strip()
+    if normalized.startswith("postgres://"):
+        normalized = "postgresql+asyncpg://" + normalized[len("postgres://") :]
+    elif normalized.startswith("postgresql://"):
+        normalized = "postgresql+asyncpg://" + normalized[len("postgresql://") :]
+    normalized = normalized.replace("sslmode=require", "ssl=require")
+    normalized = normalized.replace("&channel_binding=require", "")
+    normalized = normalized.replace("?channel_binding=require&", "?")
+    normalized = normalized.replace("?channel_binding=require", "")
+    return normalized
+
+
+DATABASE_URL = _normalize_database_url(settings.DATABASE_URL)
+
 engine = create_async_engine(
-    settings.DATABASE_URL,
+    DATABASE_URL,
     echo=settings.APP_ENV == "development",
     pool_pre_ping=True,
 )

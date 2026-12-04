@@ -1,6 +1,8 @@
 "use client";
 
 import * as React from "react";
+import { Clock } from "lucide-react";
+import { PageBanner } from "@/components/layout/page-banner";
 import { MealsCard } from "@/components/rhythm/meals-card";
 import { RoutinesCard } from "@/components/rhythm/routines-card";
 import { SleepCard } from "@/components/rhythm/sleep-card";
@@ -180,12 +182,11 @@ export default function RhythmPage() {
 
   return (
     <div className="space-y-6">
-      <header className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight">My Rhythm</h1>
-        <p className="text-sm text-[var(--text-secondary)]">
-          Sustainable routines, flexible sleep windows, meals, and intentional rest.
-        </p>
-      </header>
+      <PageBanner
+        icon={Clock}
+        title="My Rhythm"
+        subtitle="Sustainable routines, flexible sleep windows, meals, and intentional rest."
+      />
 
       {error && (
         <div

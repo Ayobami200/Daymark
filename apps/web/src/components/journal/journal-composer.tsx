@@ -96,7 +96,7 @@ export function JournalComposer({
           <span>Write or Edit Entry</span>
         </CardTitle>
         <CardDescription>
-          Quick thoughts, voice transcripts, or longer reflections—no pressure to write perfectly.
+          Quick thoughts, voice transcripts, or longer reflections, with no pressure to write perfectly.
         </CardDescription>
       </CardHeader>
 

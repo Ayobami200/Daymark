@@ -74,7 +74,7 @@ export function QuickCaptureCard({
           </span>
           <Button
             type="button"
-            variant="secondary"
+            variant="primary"
             size="sm"
             onClick={() => void handleSave()}
             disabled={status === "saving"}

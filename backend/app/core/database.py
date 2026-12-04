@@ -16,7 +16,10 @@ settings = get_settings()
 
 def normalize_database_url(url: str) -> str:
     """Ensure Neon/standard postgres:// URLs work cleanly with asyncpg."""
-    normalized = url.strip()
+    normalized = url.strip().strip('"').strip("'").strip()
+    for prefix in ("DATABASE_URL_UNPOOLED=", "DATABASE_URL="):
+        if normalized.startswith(prefix):
+            normalized = normalized[len(prefix) :].strip().strip('"').strip("'")
     if normalized.startswith("postgres://"):
         normalized = "postgresql+asyncpg://" + normalized[len("postgres://") :]
     elif normalized.startswith("postgresql://"):

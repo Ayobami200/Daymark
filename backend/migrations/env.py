@@ -10,11 +10,12 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 import app.models  # noqa: F401  Ensure all models are registered on Base.metadata
 from app.core.config import get_settings
-from app.core.database import DATABASE_URL, Base
+from app.core.database import Base, normalize_database_url
 
 config = context.config
 settings = get_settings()
-config.set_main_option("sqlalchemy.url", DATABASE_URL)
+migration_url = normalize_database_url(settings.DATABASE_URL_UNPOOLED or settings.DATABASE_URL)
+config.set_main_option("sqlalchemy.url", migration_url)
 
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)

@@ -14,7 +14,7 @@ from app.core.config import get_settings
 settings = get_settings()
 
 
-def _normalize_database_url(url: str) -> str:
+def normalize_database_url(url: str) -> str:
     """Ensure Neon/standard postgres:// URLs work cleanly with asyncpg."""
     normalized = url.strip()
     if normalized.startswith("postgres://"):
@@ -28,7 +28,7 @@ def _normalize_database_url(url: str) -> str:
     return normalized
 
 
-DATABASE_URL = _normalize_database_url(settings.DATABASE_URL)
+DATABASE_URL = normalize_database_url(settings.DATABASE_URL)
 
 engine = create_async_engine(
     DATABASE_URL,

@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     API_V1_PREFIX: str = "/api/v1"
 
     DATABASE_URL: str = "postgresql+asyncpg://daymark:daymark_dev_password@localhost:5432/daymark"
+    DATABASE_URL_UNPOOLED: str | None = None
 
     SECRET_KEY: str = "change-me-to-a-long-random-secret-in-production"
     ALGORITHM: str = "HS256"

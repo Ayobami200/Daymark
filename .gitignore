@@ -24,8 +24,8 @@ apps/web/build/
 npm-debug.log*
 
 # Local storage & uploads
-storage/
-backend/storage/
+/storage/
+/backend/storage/
 
 # OS & Editors
 .DS_Store
